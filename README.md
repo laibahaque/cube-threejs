@@ -1,16 +1,59 @@
-# React + Vite
+# Textured Three.js Cube
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React and Three.js demo that renders a rotating 3D cube with a different image texture on each face. It is a browser-based graphics project built with React Three Fiber and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Renders a 3D box with six image textures.
+- Continuously rotates the cube around its horizontal and vertical axes.
+- Uses a perspective camera in a React Three Fiber canvas.
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Three.js
+- React Three Fiber
+- Vite
+- JavaScript (ES modules)
+- CSS
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+cube-threejs/
+├── public/
+│   └── textures/       # Images intended for the cube faces
+├── src/
+│   ├── components/     # Cube mesh and materials
+│   ├── core/           # Scene and camera components
+│   ├── App.jsx         # Root React component
+│   ├── App.css         # App styles
+│   ├── index.css       # Global styles
+│   └── main.jsx        # React entry point
+├── index.html
+├── package.json        # Dependencies and npm scripts
+└── vite.config.js
+```
+
+## Run locally
+
+You need Node.js and npm installed.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite in your browser. The repository also defines `npm run build` to create a production build and `npm run preview` to preview that build locally.
+
+## Dependencies
+
+The application uses React and React DOM for the UI, Three.js for 3D rendering, and `@react-three/fiber` to integrate Three.js with React. `@react-three/drei` is also listed as a project dependency. Vite and its React plugin provide the development server and build tooling.
+
+## Current source note
+
+The checked-in source has path and filename-case mismatches: the app references a scene component under `src/components/` while the scene file is under `src/core/`; the scene references a custom camera module/name that does not match the camera file; and the cube texture URLs and letter case do not match the files under `public/textures/`. These references need to be aligned for the project to run as intended.
+
+## Screenshots
+
+The repository includes cube texture images, but no screenshots of the rendered application.
